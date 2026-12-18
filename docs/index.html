@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#17152b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="جمعتنا">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon.svg">
+<title>جمعتنا</title>
+<style>
+:root{--bg:#11101f;--panel:#1c1a31;--panel2:#25223e;--text:#f8f6ff;--muted:#aaa5c2;--purple:#9b7bff;--pink:#ff7eb6;--mint:#75e0c1;--gold:#ffd479;--line:#383451}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% -10%,#34265c 0,transparent 36%),var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,Arial,sans-serif;min-height:100vh}
+button,input{font:inherit}button{cursor:pointer;border:0}.app{max-width:520px;margin:auto;min-height:100vh;padding:env(safe-area-inset-top) 18px calc(24px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px 2px 22px}.brand{display:flex;align-items:center;gap:10px}.logo{width:44px;height:44px;border-radius:15px;background:linear-gradient(135deg,var(--purple),var(--pink));display:grid;place-items:center;font-size:24px;box-shadow:0 8px 25px #9b7bff44}.brand h1{font-size:22px;margin:0}.brand small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.pill{background:#2b2745;color:#d8d0ff;padding:8px 12px;border-radius:30px;font-size:12px}
+.hero{padding:23px;border-radius:25px;background:linear-gradient(135deg,#33265a,#24213e 70%);border:1px solid #514275;position:relative;overflow:hidden}.hero:after{content:"🎉";position:absolute;left:18px;top:18px;font-size:54px;opacity:.22}.hero h2{font-size:26px;margin:0 0 8px}.hero p{margin:0;color:#d2cce8;font-size:14px;line-height:1.8;max-width:78%}.section-title{display:flex;justify-content:space-between;align-items:center;margin:25px 2px 13px}.section-title h3{font-size:17px;margin:0}.section-title span{font-size:12px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.game{background:linear-gradient(145deg,#24213d,#1b192e);border:1px solid var(--line);border-radius:20px;padding:16px;text-align:right;color:var(--text);min-height:130px;transition:.15s}.game:active,.primary:active{transform:scale(.98)}.game .emoji{font-size:30px;display:block;margin-bottom:12px}.game strong{display:block;font-size:15px}.game small{display:block;color:var(--muted);margin-top:5px;font-size:11px}.game:nth-child(3n+1){border-top:2px solid var(--purple)}.game:nth-child(3n+2){border-top:2px solid var(--pink)}.game:nth-child(3n){border-top:2px solid var(--mint)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:19px;margin:14px 0}.muted{color:var(--muted)}.label{display:block;font-size:13px;color:#d8d3e9;margin:16px 0 8px}.input{width:100%;padding:14px 15px;background:#11101f;border:1px solid #45405f;border-radius:13px;color:white;outline:none}.input:focus{border-color:var(--purple)}.primary{width:100%;padding:15px;border-radius:15px;color:#171326;font-weight:800;background:linear-gradient(100deg,#b19aff,#ff9ac8);margin-top:16px}.secondary{background:#302b4b;color:#eee9ff;padding:12px 15px;border-radius:13px}.players{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.player{background:#302b4b;padding:8px 12px;border-radius:30px;font-size:13px}.player button{background:none;color:#ff9abf;margin-right:6px}.topline{display:flex;align-items:center;gap:12px;margin:12px 0 20px}.back{background:#2b2745;color:white;width:42px;height:42px;border-radius:14px;font-size:20px}.topline h2{font-size:20px;margin:0}.question{font-size:24px;line-height:1.65;text-align:center;font-weight:800;padding:20px 5px}.center{text-align:center}.bigemoji{font-size:55px;margin:12px}.choices{display:grid;gap:10px}.choice{background:#302b4b;color:white;border:1px solid #494365;padding:15px;border-radius:14px;text-align:right}.choice.selected{border-color:var(--mint);background:#203d3b}.score{font-size:13px;color:var(--muted)}.timer{font-size:52px;font-weight:900;color:var(--gold);text-align:center;margin:10px}.memory-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.memory-tile{aspect-ratio:1;border-radius:14px;background:#302b4b;color:white;font-size:28px}.memory-tile.open{background:#4c3b7c}.hidden{display:none!important}.foot{color:#77728e;text-align:center;font-size:11px;padding:24px 0 10px}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="brand"><div class="logo">🎉</div><div><h1>جمعتنا</h1><small>اللّمة تحلى باللعب</small></div></div><div class="pill">2–10 لاعبين</div></header>
+<main id="main"></main>
+<div class="foot">جمعتنا • إصدار تجريبي أولي</div>
+</div>
+<script>
+const games=[
+{id:'most',name:'مين الأكثر؟',emoji:'🤔',desc:'صوّتوا واكتشفوا الإجابة'},
+{id:'truth',name:'صراحة وجرأة',emoji:'🎭',desc:'أسئلة وتحديات بين الأصدقاء'},
+{id:'memory',name:'تحدي الذاكرة',emoji:'🧠',desc:'اختبروا قوة ذاكرتكم'},
+{id:'guess',name:'خمن الكلمة',emoji:'💡',desc:'تلميحات ووقت محدود'},
+{id:'acting',name:'تمثيل بدون كلام',emoji:'🎬',desc:'مثّل والبقية يخمّنون'},
+{id:'quiz',name:'أسئلة ثقافية',emoji:'🌍',desc:'من يعرف الإجابة الصحيحة؟'},
+{id:'choose',name:'لو خيروك',emoji:'⚖️',desc:'اختيارات صعبة ومضحكة'},
+{id:'speed',name:'تحدي السرعة',emoji:'⚡',desc:'جاوب قبل انتهاء الوقت'}
+];
+const data={
+most:['مين الأكثر احتمالاً أن يضحك في وقت غير مناسب؟','مين الأكثر تأخراً عن المواعيد؟','مين الأكثر حباً للسفر؟','مين الأكثر نسياناً للأشياء؟','مين الأكثر قدرة على حفظ الأسرار؟','مين الأكثر طلباً للطعام؟','مين الأكثر جرأة في التجارب؟','مين الأكثر إضحاكاً للمجموعة؟'],
+truth:['ما أكثر موقف محرج تتذكره؟','ما الشيء الذي تخاف تجربته؟','اعترف بعادة غريبة عندك.','قلّد أحد الموجودين لمدة 20 ثانية.','احكِ موقفاً مضحكاً حدث لك.','غنِ مقطعاً من أغنية بصوت تمثيلي.','ما أكثر صفة تحبها في نفسك؟','تحدث بلهجة مختلفة لجولة كاملة.'],
+guess:[['مفتاح','يفتح الأبواب'],['مظلة','تحميك من المطر'],['ساعة','تخبرك بالوقت'],['نخلة','شجرة تعطي التمر'],['طائرة','تسافر بها في السماء'],['مرآة','ترى صورتك فيها'],['قمر','يضيء الليل'],['ثلاجة','تحفظ الطعام بارداً']],
+acting:['طبيب يفحص مريضاً','شخص يحاول صيد سمكة','لاعب يسجل هدفاً','شخص رأى صرصوراً','معلم يشرح درساً','طباخ احترق طبخه','شخص تأخر عن الطائرة','قرد يقلد إنساناً'],
+quiz:[['ما عاصمة اليابان؟','طوكيو',['طوكيو','بكين','سيول','بانكوك']],['كم عدد أضلاع المثلث؟','3',['2','3','4','5']],['ما أكبر كوكب في المجموعة الشمسية؟','المشتري',['الأرض','زحل','المشتري','المريخ']],['ما الحيوان المعروف بسفينة الصحراء؟','الجمل',['الحصان','الجمل','الفيل','الغزال']],['كم دقيقة في الساعة؟','60',['30','45','60','90']],['ما الغاز الذي تمتصه النباتات؟','ثاني أكسيد الكربون',['الأكسجين','النيتروجين','ثاني أكسيد الكربون','الهيدروجين']]],
+choose:['تعيش بدون هاتف لمدة شهر أم بدون حلويات لمدة سنة؟','تسافر للماضي أم للمستقبل؟','تقرأ أفكار الناس أم تصبح غير مرئي؟','تعيش قرب البحر أم وسط الجبال؟','تكون مشهوراً أم ثرياً دون شهرة؟','تستيقظ مبكراً دائماً أم تسهر دائماً؟'],
+speed:['اذكر 5 فواكه خلال 10 ثوانٍ','اذكر 4 دول تبدأ بحرف الميم','اذكر 3 أشياء لونها أحمر','اذكر 5 حيوانات تعيش في الماء','اذكر 4 أشياء تجدها في المطبخ','اذكر 3 رياضات جماعية']
+};
+let players=JSON.parse(localStorage.getItem('jam_players')||'[]'), scores=JSON.parse(localStorage.getItem('jam_scores')||'{}'), current=null, idx=0, timer=null, seconds=10, matched=0, first=null, lock=false;
+const main=document.getElementById('main');
+function save(){localStorage.setItem('jam_players',JSON.stringify(players));localStorage.setItem('jam_scores',JSON.stringify(scores))}
+function home(){clearInterval(timer);main.innerHTML=`<section class="hero"><h2>جمعتكم صارت أحلى 🎊</h2><p>اجمعوا أصحابكم، اختاروا لعبة، وخلّوا الضحك والتحدي يبدأ!</p></section><div class="section-title"><h3>الألعاب</h3><span>اختر لعبتك المفضلة</span></div><div class="grid">${games.map(g=>`<button class="game" onclick="setup('${g.id}')"><span class="emoji">${g.emoji}</span><strong>${g.name}</strong><small>${g.desc}</small></button>`).join('')}</div><div class="section-title"><h3>اللاعبون</h3><span>${players.length}/10</span></div><div class="card"><div class="muted" style="font-size:13px">أضيفوا أسماء المشاركين قبل اللعب</div><div class="players">${players.map((p,i)=>`<span class="player">${p}<button onclick="removePlayer(${i})">×</button></span>`).join('')||'<span class="muted">لم تتم إضافة لاعبين بعد</span>'}</div><button class="secondary" style="width:100%;margin-top:14px" onclick="setupPlayers()">إدارة اللاعبين</button></div>`}
+function setupPlayers(){main.innerHTML=`<div class="topline"><button class="back" onclick="home()">‹</button><h2>إضافة اللاعبين</h2></div><div class="card"><p class="muted">أدخلوا من 2 إلى 10 أسماء.</p><label class="label">اسم اللاعب</label><input class="input" id="pname" maxlength="18" placeholder="مثلاً: محمد"><button class="primary" onclick="addPlayer()">إضافة لاعب</button><div class="players">${players.map((p,i)=>`<span class="player">${p}<button onclick="removePlayer(${i});setupPlayers()">×</button></span>`).join('')}</div><button class="secondary" style="width:100%;margin-top:18px" onclick="home()">تم</button></div>`}
+function addPlayer(){let v=document.getElementById('pname').value.trim();if(!v)return;if(players.length>=10){alert('الحد الأقصى 10 لاعبين');return}if(players.includes(v)){alert('الاسم موجود بالفعل');return}players.push(v);save();setupPlayers()}
+function removePlayer(i){players.splice(i,1);save();home()}
+function setup(id){current=id;const g=games.find(x=>x.id===id);main.innerHTML=`<div class="topline"><button class="back" onclick="home()">‹</button><h2>${g.emoji} ${g.name}</h2></div><div class="card"><p class="muted">قبل البداية تأكدوا من إضافة اللاعبين.</p><div class="players">${players.map(p=>`<span class="player">${p}</span>`).join('')||'<span class="muted">لا يوجد لاعبون بعد</span>'}</div>${players.length<2?'<button class="primary" onclick="setupPlayers()">إضافة اللاعبين</button>':`<button class="primary" onclick="start('${id}')">ابدأ اللعب 🚀</button>`}</div>`}
+function start(id){idx=0;if(id==='memory'){memoryStart();return}round(id)}
+function next(id){idx++;round(id)}
+function round(id){clearInterval(timer);const g=games.find(x=>x.id===id);let arr=data[id];let q=arr[idx%arr.length];let content='';
+if(id==='most'||id==='truth'||id==='choose'){content=`<div class="question">${q}</div><p class="muted center">ناقشوا السؤال واختاروا إجابتكم معاً</p><button class="primary" onclick="next('${id}')">السؤال التالي</button>`}
+if(id==='guess'){content=`<div class="center bigemoji">💡</div><div class="question">${q[1]}</div><p class="muted center">ما الكلمة المقصودة؟</p><button class="secondary" style="width:100%" onclick="reveal('${q[0]}')">إظهار الإجابة</button><button class="primary" onclick="next('${id}')">التالي</button>`}
+if(id==='acting'){content=`<div class="center bigemoji">🎬</div><div class="question">${q}</div><p class="muted center">مثّل العبارة دون إصدار أي كلام!</p><div class="timer" id="timer">30</div><button class="primary" onclick="startTimer(30,'timer')">ابدأ المؤقت</button><button class="secondary" style="width:100%;margin-top:10px" onclick="next('${id}')">تحدٍ جديد</button>`}
+if(id==='quiz'){content=`<div class="question">${q[0]}</div><div class="choices">${q[2].map(a=>`<button class="choice" onclick="quizAnswer(this,'${a.replace(/'/g,"\\'")}','${q[1]}')">${a}</button>`).join('')}</div><button class="primary" onclick="next('${id}')">السؤال التالي</button>`}
+if(id==='speed'){content=`<div class="question">${q}</div><div class="timer" id="timer">10</div><button class="primary" onclick="startTimer(10,'timer')">ابدأ التحدي</button><button class="secondary" style="width:100%;margin-top:10px" onclick="next('${id}')">التالي</button>`}
+main.innerHTML=`<div class="topline"><button class="back" onclick="home()">‹</button><h2>${g.emoji} ${g.name}</h2></div><div class="card">${content}</div><p class="score center">جولة ${idx+1}</p>`}
+function reveal(a){alert('الإجابة: '+a)}
+function quizAnswer(el,a,correct){document.querySelectorAll('.choice').forEach(b=>b.disabled=true);el.classList.add('selected');alert(a===correct?'إجابة صحيحة! 🎉':'الإجابة الصحيحة: '+correct)}
+function startTimer(n,id){clearInterval(timer);seconds=n;let el=document.getElementById(id);if(!el)return;el.textContent=seconds;timer=setInterval(()=>{seconds--;el.textContent=seconds;if(seconds<=0){clearInterval(timer);el.textContent='انتهى الوقت!';}},1000)}
+function memoryStart(){let symbols=['🍎','🚗','🐱','⚽','🌙','🍕','🎈','🐼'];let deck=[...symbols,...symbols].sort(()=>Math.random()-.5);let opened=[],done=[];main.innerHTML=`<div class="topline"><button class="back" onclick="home()">‹</button><h2>🧠 تحدي الذاكرة</h2></div><div class="card"><p class="muted center">اكشف البطاقات واعثر على الأزواج المتطابقة.</p><div class="memory-grid" id="mem">${deck.map((s,i)=>`<button class="memory-tile" data-i="${i}" onclick="flip(this,'${s}')">؟</button>`).join('')}</div><p class="center muted" id="memscore">الأزواج: 0 / 8</p><button class="secondary" style="width:100%" onclick="memoryStart()">إعادة اللعبة</button></div>`;window.memState={opened,done,deck}}
+function flip(el,s){let st=window.memState,i=+el.dataset.i;if(lock||st.done.includes(i)||st.opened.some(x=>x.i===i))return;el.textContent=s;el.classList.add('open');st.opened.push({i,s});if(st.opened.length===2){if(st.opened[0].s===st.opened[1].s){st.done.push(st.opened[0].i,st.opened[1].i);st.opened=[];document.getElementById('memscore').textContent=`الأزواج: ${st.done.length/2} / 8`;if(st.done.length===16)setTimeout(()=>alert('مبروك! أكملتم التحدي 🎉'),250)}else{lock=true;setTimeout(()=>{st.opened.forEach(x=>{let b=document.querySelector(`[data-i="${x.i}"]`);if(b){b.textContent='؟';b.classList.remove('open')}});st.opened=[];lock=false},800)}}}
+home();
+if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>
